@@ -1,4 +1,4 @@
-// Gera o gráfico "Ritmo no GitHub" e atualiza os dois READMEs.
+// Gera o gráfico "Ritmo no GitHub" e atualiza os dois idiomas do README.
 //
 // No GitHub Actions:  GITHUB_TOKEN=... node scripts/generate-rhythm.mjs
 // No computador:      gh api graphql ... | node scripts/generate-rhythm.mjs --stdin
@@ -12,12 +12,11 @@ import { fileURLToPath } from 'node:url';
 
 const LOGIN = 'joaoszczypiorzz';
 const RAW = `https://raw.githubusercontent.com/${LOGIN}/${LOGIN}/main/assets`;
-const START = '<!-- ritmo:start -->';
-const END = '<!-- ritmo:end -->';
 
 export const QUERY = `query($login: String!) {
   user(login: $login) {
     contributionsCollection {
+      startedAt
       restrictedContributionsCount
       totalCommitContributions
       totalPullRequestContributions
@@ -62,6 +61,10 @@ function check(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+// Na virada da semana, o total da API pode incluir dias que já saíram do
+// calendário. Nesse caso, a atualização fica para a próxima execução.
+export class CalendarInTransition extends Error {}
+
 function dateParts(date) {
   const [year, month, day] = date.split('-').map(Number);
   return { year, month: month - 1, day };
@@ -95,6 +98,9 @@ export function parseCalendar(response) {
   const total = calendar.totalContributions;
   const sum = days.reduce((acc, day) => acc + day.count, 0);
   check(isCount(total) && total > 0, 'O total da API é inválido ou zero.');
+  if (sum < total && collection.startedAt?.slice(0, 10) < days[0].date) {
+    throw new CalendarInTransition(`O total (${total}) inclui dias que já saíram do calendário (soma: ${sum}).`);
+  }
   check(sum === total, `A soma dos dias (${sum}) é diferente do total da API (${total}).`);
 
   return { weeks, days, total, ...parseTypes(collection, total) };
@@ -204,7 +210,7 @@ export function buildCopy(calendar, stats, lang) {
   };
 }
 
-// ---------- Imagem e READMEs ----------
+// ---------- Imagem e README ----------
 
 export function renderSvg({ weeks }, stats, copy, lang, themeName) {
   const theme = THEMES[themeName];
@@ -256,6 +262,8 @@ export function renderSvg({ weeks }, stats, copy, lang, themeName) {
 }
 
 export function updateReadme(readme, copy, lang) {
+  const START = `<!-- ritmo:${lang}:start -->`;
+  const END = `<!-- ritmo:${lang}:end -->`;
   const start = readme.indexOf(START);
   const end = readme.indexOf(END);
   check(
@@ -288,14 +296,17 @@ export async function generate({ response, publicHtml, root }) {
 
   const stats = summarize(calendar);
   const outputs = [];
-  for (const [lang, file] of [['pt', 'README.md'], ['en', 'README.en.md']]) {
+  const readmePath = join(root, 'README.md');
+  let readme = await readFile(readmePath, 'utf8');
+  for (const lang of ['pt', 'en']) {
     const copy = buildCopy(calendar, stats, lang);
-    const path = join(root, file);
-    outputs.push([path, updateReadme(await readFile(path, 'utf8'), copy, lang)]);
+    readme = updateReadme(readme, copy, lang);
     for (const theme of Object.keys(THEMES)) {
       outputs.push([join(root, 'assets', `rhythm-${lang}-${theme}.svg`), renderSvg(calendar, stats, copy, lang, theme)]);
     }
   }
+
+  outputs.push([readmePath, readme]);
 
   await mkdir(join(root, 'assets'), { recursive: true });
   for (const [path, content] of outputs) await writeFile(path, content);
@@ -347,7 +358,11 @@ if (process.argv[1] && resolve(process.argv[1]) === scriptPath) {
       console.log(JSON.stringify(result));
     }
   } catch (error) {
-    console.error(`Erro: ${error.message}`);
-    process.exitCode = 1;
+    if (error instanceof CalendarInTransition) {
+      console.log(`Atualização adiada: ${error.message} Nenhum arquivo foi alterado.`);
+    } else {
+      console.error(`Erro: ${error.message}`);
+      process.exitCode = 1;
+    }
   }
 }
