@@ -1,0 +1,37 @@
+name: Atualizar ritmo
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # Todos os dias, às 03:17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-rhythm
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Gerar gráfico e atualizar READMEs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/generate-rhythm.mjs
+
+      - name: Salvar se algo mudou
+        run: |
+          git add README.md README.en.md assets
+          if git diff --cached --quiet; then
+            echo "Nada mudou."
+            exit 0
+          fi
+          git config user.name "João Vitor Szczypior Tavares"
+          git config user.email "joaoszczypior@edu.unifil.br"
+          git commit -m "chore: atualiza ritmo de contribuições"
+          git push
