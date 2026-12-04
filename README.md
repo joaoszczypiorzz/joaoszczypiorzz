@@ -33,12 +33,12 @@ Each block is one contribution, and each column is one week. Color shows how act
 <!-- ritmo:en:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joaoszczypiorzz/joaoszczypiorzz/main/assets/rhythm-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/joaoszczypiorzz/joaoszczypiorzz/main/assets/rhythm-en-light.svg" width="560" alt="Chart of 463 contributions, with one block for each, in weekly columns. The week starting November 22, 2026 had the highest total: 61.">
+  <img src="https://raw.githubusercontent.com/joaoszczypiorzz/joaoszczypiorzz/main/assets/rhythm-en-light.svg" width="560" alt="Chart of 464 contributions, with one block for each, in weekly columns. The week starting November 22, 2026 had the highest total: 61.">
 </picture>
 
-**463 contributions** across 115 active days. Longest streak: 7 days. Busiest month: November 2026, with 105.
+**464 contributions** across 116 active days. Longest streak: 7 days. Busiest month: November 2026, with 105.
 
-<sub>November 30, 2025 to December 3, 2026. Includes commits, pull requests, reviews, created repositories, and 84 private contributions, with no details.</sub>
+<sub>November 30, 2025 to December 4, 2026. Includes commits, pull requests, reviews, created repositories, and 84 private contributions, with no details.</sub>
 <!-- ritmo:en:end -->
 
 </details>
@@ -76,12 +76,12 @@ Cada bloco é uma contribuição e cada coluna é uma semana. A cor mostra a int
 <!-- ritmo:pt:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joaoszczypiorzz/joaoszczypiorzz/main/assets/rhythm-pt-dark.svg">
-  <img src="https://raw.githubusercontent.com/joaoszczypiorzz/joaoszczypiorzz/main/assets/rhythm-pt-light.svg" width="560" alt="Gráfico com 463 contribuições, um bloco para cada uma, em colunas semanais. A semana que começou em 22/11/2026 teve o maior total: 61.">
+  <img src="https://raw.githubusercontent.com/joaoszczypiorzz/joaoszczypiorzz/main/assets/rhythm-pt-light.svg" width="560" alt="Gráfico com 464 contribuições, um bloco para cada uma, em colunas semanais. A semana que começou em 22/11/2026 teve o maior total: 61.">
 </picture>
 
-**463 contribuições** em 115 dias ativos. Maior sequência: 7 dias. Mês com mais contribuições: novembro de 2026, com 105.
+**464 contribuições** em 116 dias ativos. Maior sequência: 7 dias. Mês com mais contribuições: novembro de 2026, com 105.
 
-<sub>De 30/11/2025 a 03/12/2026. Inclui commits, pull requests, revisões, repositórios criados e 84 contribuições privadas, sem detalhes.</sub>
+<sub>De 30/11/2025 a 04/12/2026. Inclui commits, pull requests, revisões, repositórios criados e 84 contribuições privadas, sem detalhes.</sub>
 <!-- ritmo:pt:end -->
 
 </details>
